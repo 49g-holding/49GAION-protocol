@@ -63,6 +63,7 @@ Sources: DR-0025.
 | Catalogue | File | Version | Standard |
 |---|---|---|---|
 | Reference-model catalogue | `library/reference-models/reference-model-catalogue.json` | v0.1.0, draft | §3.1, item 1 |
+| Catalogue of Services | [`library/services-catalogue/README.md`](services-catalogue/README.md) | v0.1.0, draft (`49GAION/DR-0056`) | §3.1, item 1; §5.4 |
 
 ### Products
 
