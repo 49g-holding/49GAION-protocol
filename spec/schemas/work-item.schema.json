@@ -379,6 +379,34 @@
     "original_requester": {
       "type": "string",
       "description": "The original requester of the chain (49GAION/DR-0042, item 6.8; §4.1): the sender of the first Work Item of the chain this item belongs to, carried unchanged down every sub-item. An act runs only within the authority of both the unit that does it and the original requester; a request passed from a unit of lower authority through one of higher authority is refused at the gateway. Optional until the next major version of this schema; absent, the gateway reads the sender of the root item."
+    },
+    "guards": {
+      "type": "object",
+      "description": "Guards on the hand-off (Protocol §4.1; §26, item 6) (49GAION/DR-0056): a time to live, the most sub-items it may open, a budget and an idempotency key. A retry with the same key is the same act and never runs twice.",
+      "properties": {
+        "ttl": {
+          "type": "string",
+          "description": "ISO 8601 duration after which the item is raised as a late item."
+        },
+        "child_cap": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The most sub-items the item may open."
+        },
+        "budget": {
+          "type": "string",
+          "description": "The budget of the item, read with the spend rules (Protocol §10, item 8)."
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The key that makes a retry the same act."
+        }
+      }
+    },
+    "priority_class": {
+      "type": "string",
+      "description": "The item's class in the organisation's one priority order, set by code from its kind and structured flags, never from its text (Protocol §6) (49GAION/DR-0056)."
     }
   },
   "allOf": [
@@ -604,6 +632,23 @@
           "reversible",
           "meanwhile"
         ]
+      }
+    },
+    {
+      "$comment": "RULE-GUARDS-IDEMPOTENCY: guards on a hand-off carry an idempotency key, so that a retry is the same act (49GAION/DR-0056).",
+      "if": {
+        "required": [
+          "guards"
+        ]
+      },
+      "then": {
+        "properties": {
+          "guards": {
+            "required": [
+              "idempotency_key"
+            ]
+          }
+        }
       }
     }
   ]

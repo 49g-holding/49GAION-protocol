@@ -60,9 +60,11 @@ A Work Item may also carry these optional fields (`spec/schemas/work-item.schema
 - `claims`, each figure the worker wants believed, with how to reproduce it and the re-run result;
 - `verdict_ref`, the verdict record it moved on (§8, item 5);
 - `labels`, for example `disputed` (§4.4);
-- for the type `decision-request` (§4.7, item 4): `recommendation`, `dissent`, `reversible`, `meanwhile` and `answer`.
+- for the type `decision-request` (§4.7, item 4): `recommendation`, `dissent`, `reversible`, `meanwhile` and `answer`;
+- `guards` (`49GAION/DR-0056`): the item's time to live, the most sub-items it may open, its budget, and its idempotency key, so that a retry is the same act and never runs twice (§26, item 6);
+- `priority_class` (`49GAION/DR-0056`): its class in the organisation's one priority order, set by code (§6).
 
-Sources: DR-0042; GOV, 14 October 2026.
+Sources: DR-0042, DR-0056; GOV, 14 October 2026.
 
 ### 4.2 Statuses
 One shared list, held once in `spec/schemas/status.schema.json`:
@@ -194,6 +196,12 @@ Sources: DR-0013, DR-0015, DR-0049.
 A map of which kind of work goes to which unit, built from the cards and kept by OCO. OCO maintains the map; it gives no orders and dispatches no work. Each `[ORG]AION` holds its own rows.
 
 **Receivability check (GOV, 14 October 2026).** Before routing an item to a part, the router checks that the part's installed version equals the approved version, that it has the access the item needs, that it is awake on this route, and that nobody has taken the item; a mismatch is a refusal with its reason.
+
+**No route, no guess (`49GAION/DR-0056`).** An item that matches no row of the routing table is never routed by a guess: it waits, with its full history, as a `decision-request` to `[ORG]HOAC-TM` (§4.7, item 4), and the answer becomes a new row or a one-time route.
+
+**One priority order (`49GAION/DR-0056`).** An `[ORG]AION` may fix one order of priority between units, in a few classes, signed by `[ORG]HOAC-TM` and applied by code to every unit's queue. Code sets an item's `priority_class` from its kind and a few structured flags, never from its text. Inside a class, the earliest hard deadline goes first, then the oldest item. A wait never lifts an item into a higher class: a long wait is shown to a human as a figure. A parent never sits below its highest open sub-item. Only `[ORG]HOAC-TM` lifts one item above its class, and the lift is recorded. A stop and a raise to a human never wait on any class (Standard §4.4, item 9).
+
+Sources: DR-0056.
 
 ## 7. Wake
 
@@ -736,3 +744,16 @@ This section maps the gateway onto interfaces in use today. It adds no rule; whe
 
 Sources: `49GAION/DR-0053`.
 
+## 26. Services at work
+
+How the Services of an `[ORG]AION` work with its parts (Standard §5.4; `49GAION/DR-0056`). A Service is shared running software that does one function for more than one unit: code, not AI, and not a unit. This section adds no actor and no authority.
+
+1. **Joining.** A Service receives calls only after its contract passes fixed samples, as a part's card does (§11, item 1), and its row in the Services register reads its status and the last result of its fixed test, with the source and the time. A Service whose test reads `NOT_RUN` is shown so; it is never shown as passing.
+2. **Calls.** Every call to a Service is made by a part with its own credential, through the tool gateway where the call carries a listed type, an outside effect or a change of permission (§4.9). The Service acts within the grants of the calling part and of the original requester of its Work Item (§4.1), and refuses the rest. It records each act under the calling part, the position that part serves and the Work Item, never under itself (§24, item 4).
+3. **Its stop.** A stop of a Service refuses every call to it at once. The parts that depend on it hold the work that needs it, each with its move-on (§4.6, item 4), and never route around it. A Service restarts only by a human decision (§9).
+4. **The runtime.** Where the runner of every AI Cell is one Service (Standard §5.4, item 8), it wakes each agent from that agent's own queue (Protocol §7), loads its instruction only at the version and SHA-256 its row in the agent register pins, binds its engine through the gateway (Standard §4.4, item 11), and gives it no credential of any outside system. A change of an agent's instruction, engine or wake sources is a new row version, run in shadow first. The agent register names Cells and positions by code only.
+5. **A shared panel at work.** Where several AIOCs share one Panel (Standard §5.1, item 10), each works in its own workspace, under its own grants. A screen a unit needs and the shared panel lacks is a Work Item of type `design-proposal` to the panel's owning AIOC, and the owner's answer is recorded. Writes from any workspace reach the record only as Work Items or signed requests to its one writer (§4.3).
+6. **Guards on every hand-off.** An `[ORG]AION` may set, for each kind of Work Item, the `guards` of §4.1: a time to live, after which the item is raised as a late item is (§4.6, item 1); the most sub-items it may open, beyond which a new one is refused and raised; a budget, read with the spend rules (§10, item 8); and an idempotency key, so that a retry of the same act with the same key returns the first result and never acts twice. A guard that breaks raises the item to the nearest HOAC above (§4.8); it never closes it.
+7. **The catalogue of Services.** The Library holds a method catalogue of the Services an `[ORG]AION` commonly needs, by role (`library/services-catalogue/README.md`). It is a starting point, read by version; each `[ORG]AION` keeps its own Services register.
+
+Sources: `49GAION/DR-0056`.

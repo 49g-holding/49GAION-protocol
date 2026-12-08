@@ -10,6 +10,6 @@
 
 **`v2.1.0` brings the Protocol into line with the complete definition `v2.1.0`** (`49GAION/DR-0048`, `DR-0049`): the system knows only AIOCs and HOAC positions; who holds a position, and how, is the organisation's own mechanism, outside the system. The Protocol and the Library pages stay written clean, as from `v2.0.0` (`49GAION/DR-0047`): they state their current meaning in their body, and the wording they superseded is listed at the end of each text and kept at the earlier tags.
 
-**Since `v2.2.1`, on `main`, unreleased:** none.
+**Since `v2.2.1`, on `main`, unreleased:** `49GAION/DR-0056`, a proposal from an `[ORG]AION` in build, generalised: Services at work (§26); optional guards and a priority class on a Work Item (§4.1, `spec/schemas/work-item.schema.json`, with one fixture that must pass and one that must fail); no route, no guess, and one priority order (§6); and the catalogue of Services, a method catalogue of the Library, `draft` (`library/services-catalogue/README.md`).
 
 Powered by 49GAION
