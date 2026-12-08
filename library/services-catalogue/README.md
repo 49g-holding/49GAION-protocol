@@ -1,6 +1,6 @@
 # The catalogue of Services
 
-Version `v0.1.0`, status `draft`. A method catalogue of the 49GAION Library (Standard §3.1, item 1): the Services an `[ORG]AION` commonly needs, by role. A Service is shared running software that does one function for more than one unit: code, not AI, and not a unit (Standard §5.4). How Services work with the parts is in the Operating Protocol (§26).
+This catalogue is version `v0.1.0`, status `draft`. A method catalogue of the 49GAION Library (Standard §3.1, item 1): the Services an `[ORG]AION` commonly needs, by role. A Service is shared running software that does one function for more than one unit: code, not AI, and not a unit (Standard §5.4). How Services work with the parts is in the Operating Protocol (§26).
 
 Sources: `49GAION/DR-0056`.
 
