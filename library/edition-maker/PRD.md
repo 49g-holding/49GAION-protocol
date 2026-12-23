@@ -12,7 +12,7 @@
 
 **PRD v0.12** follows a review of `v2.2.0` (`49GAION/DR-0054`): section 14, item 6, says what the complete definition says of one person holding every position, and sections 15 and 16 no longer carry the wording they replaced, which stays readable at the Protocol's earlier releases.
 
-**PRD v0.13** (`49GAION/DR-0057`): section 2, item 8, asks for three AI engines at every step in which an engine works, as section 6 and case 18 already did; the text takes American spelling and says how an edition is prepared until the tool is built.
+**PRD v0.13** (`49GAION/DR-0057`): section 2, item 8, asks for three AI engines at every step in which an engine works, as section 6 and case 18 already did; the text takes American spelling and says how an edition is prepared until the tool is built. Section 13, item 3, says that the first edition was made by hand.
 
 **Addition (`49GAION/DR-0042`).** The governing seat confirmed on 25 October 2026 that it approved these requirements ("Yes, I set Edition Maker."); that confirmation is the source of their approval, read with `49GAION/DR-0039`. At the handover the organization issues fresh keys for its gateway, and every key Edition Maker made, held or used for the edition is revoked. Edition Maker keeps its own rule: at every step one engine works and two challenge.
 
@@ -377,7 +377,7 @@ Listed in v0.4 as changes to propose later. All are now written in 49GAION, merg
 
 1. **Who creates the workspace.** Settled (GOV, 22 October 2026): the organization, in its own accounts.
 2. **Where Edition Maker itself runs, and under whom.** Settled (GOV, 22 October 2026): it is a system, an engine of 49GAION's own, under 49GAION's governing seat. Each customer's intake comes through a gateway on 49GAION's website. Its mechanism is written first, in this PRD; the tool is built after.
-3. **The first trial.** Settled (GOV, 22 October 2026): the first edition is made for a sample organization with an invented name (for example Ten, as in the 49GAION texts) and no real data. All the cases of section 11 are run on it. When all pass, the first real organization follows. A first, light dry run on Ten was made on 22 October 2026 ([`trials/2026-10-22-ten-light/`](trials/2026-10-22-ten-light/REPORT.md)).
+3. **The first trial.** Settled (GOV, 22 October 2026): the first edition is made for a sample organization with an invented name (for example Ten, as in the 49GAION texts) and no real data. All the cases of section 11 are run on it. When all pass, the first real organization follows. This order is for the editions that Edition Maker makes: the first edition of 49GAION was made by hand, before Edition Maker was built, and it is no evidence for this test, which reads `NOT_RUN` until it has run on the built tool (`49GAION/DR-0057`). A first, light dry run on Ten was made on 22 October 2026 ([`trials/2026-10-22-ten-light/`](trials/2026-10-22-ten-light/REPORT.md)).
 4. **The repositories.** 49GAION's repositories stay public for now, while the work goes on; the governing seat will say when they go private (GOV, 22 October 2026).
 5. **Where the requirements live.** Here, in the 49GAION Library: this PRD, its reasons, its fixed test, its reviews and its trials, so that nothing is forgotten. Edition Maker itself is built next, from them (GOV, 22 October 2026).
 
