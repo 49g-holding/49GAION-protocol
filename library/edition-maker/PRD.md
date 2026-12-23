@@ -12,7 +12,7 @@
 
 **PRD v0.12** follows a review of `v2.2.0` (`49GAION/DR-0054`): section 14, item 6, says what the complete definition says of one person holding every position, and sections 15 and 16 no longer carry the wording they replaced, which stays readable at the Protocol's earlier releases.
 
-**PRD v0.13** (`49GAION/DR-0057`): section 3, item 8, asks for three AI engines at every step in which an engine works, as section 6 and case 18 already did; the text takes American spelling and says how an edition is prepared until the tool is built.
+**PRD v0.13** (`49GAION/DR-0057`): section 2, item 8, asks for three AI engines at every step in which an engine works, as section 6 and case 18 already did; the text takes American spelling and says how an edition is prepared until the tool is built.
 
 **Addition (`49GAION/DR-0042`).** The governing seat confirmed on 25 October 2026 that it approved these requirements ("Yes, I set Edition Maker."); that confirmation is the source of their approval, read with `49GAION/DR-0039`. At the handover the organization issues fresh keys for its gateway, and every key Edition Maker made, held or used for the edition is revoked. Edition Maker keeps its own rule: at every step one engine works and two challenge.
 
